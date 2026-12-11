@@ -10,7 +10,7 @@ Install [Scoop](https://scoop.sh/) and Git if you have not already done so, then
 scoop bucket add arran4 https://github.com/arran4/scoop-bucket
 ```
 
-Browse the [package manifests](bucket/) or run `scoop search pull-packager`.
+Browse the [searchable package catalogue](https://arran4.github.io/scoop-bucket/) or the [package manifests](bucket/) or run `scoop search pull-packager`.
 
 ## Install
 
@@ -38,3 +38,5 @@ See [package update releases](https://github.com/arran4/scoop-bucket/releases), 
 ## Maintainers
 
 [Pull Packager](https://arran4.github.io/pull-packager/) retrieves package definitions daily or on manual dispatch. Windows installation verification precedes automated publication. Changes to manifests on main or PRs also trigger testing.
+
+Enable GitHub Pages with Settings → Pages → Source: GitHub Actions. The catalogue workflow generates PR preview artifacts and publishes main; it follows the verified `latest` release of [fork-scoop-apps](https://github.com/arran4/fork-scoop-apps).
