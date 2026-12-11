@@ -3,14 +3,17 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '0 19 * * *' # 05:00 AEST / 06:00 AEDT
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pull.yml', '.pull-packaging.txtar']
 permissions:
   contents: read
 concurrency:
-  group: scoop-pull
+  group: pull-packager
   cancel-in-progress: false
 jobs:
   pull:
-    if: ${{ !github.event.repository.private && (github.event_name == 'workflow_dispatch' || vars.PULL_PACKAGER_ENABLED == 'true') }}
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -21,12 +24,61 @@ jobs:
           mode: pull
           target: scoop
           version: v0.0.1
-      - name: Validate candidate JSON
+      - name: Validate pilot candidate
         run: |
           test -s candidate/bucket/pull-packager.json
-          for file in candidate/bucket/*.json; do jq -e 'has("version") and has("architecture") and has("bin")' "$file" >/dev/null; done
+          jq -e 'has("version") and has("architecture") and has("bin")' candidate/bucket/pull-packager.json >/dev/null
       - uses: actions/upload-artifact@v4
         with:
-          name: scoop-candidates
-          path: candidate/bucket/
+          name: candidate
+          path: candidate/
           if-no-files-found: error
+  smoke:
+    needs: pull
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate
+          path: candidate
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-RestMethod https://get.scoop.sh -OutFile "$env:RUNNER_TEMP/install-scoop.ps1"
+          & "$env:RUNNER_TEMP/install-scoop.ps1" -RunAsAdmin
+          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
+          scoop install "$env:GITHUB_WORKSPACE\candidate\bucket\pull-packager.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pull-packager help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  publish:
+    needs: smoke
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate
+          path: candidate
+      - name: Publish verified pilot package and notify on changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p bucket
+          cp candidate/bucket/pull-packager.json bucket/pull-packager.json
+          git add -- bucket/pull-packager.json
+          if git diff --cached --quiet; then exit 0; fi
+          notes=$(mktemp)
+          printf '# Package updates\n\n' > "$notes"
+          git diff --cached --stat >> "$notes"
+          printf '\nUpstream: https://github.com/arran4/pull-packager/releases\n' >> "$notes"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Pull Packager package'
+          git push origin HEAD:main
+          tag="packages-$(git rev-parse --short=12 HEAD)"
+          gh release create "$tag" --target "$(git rev-parse HEAD)" --title "Package updates $tag" --notes-file "$notes"

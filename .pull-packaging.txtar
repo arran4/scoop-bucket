@@ -1,5 +1,4 @@
-Pull Packager receiver configuration for the Scoop bucket.
-List trusted source repositories, one owner/repo per line. The Action selects the target.
-Documentation: https://github.com/arran4/pull-packager#readme
+Pull Packager receiver configuration. List trusted producer repositories, one per line.
+The workflow selects the package target. Documentation: https://github.com/arran4/pull-packager#readme
 -- sources.txt --
 arran4/pull-packager

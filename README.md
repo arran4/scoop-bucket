@@ -11,6 +11,4 @@ scoop install scoop-bucket/pull-packager
 
 ## Package updates
 
-[Pull Packager](https://github.com/arran4/pull-packager) reads trusted upstream releases listed in .pull-packaging.txtar. The manual/scheduled workflow stages and validates candidate manifests, then uploads them as a review artifact. It does not modify main. After the first stable v0.0.1 release, run the workflow manually, inspect and test the candidate, then enable reviewed publication and scheduled updates. Set repository Actions variable PULL_PACKAGER_ENABLED to true to activate the daily schedule (19:00 UTC, 05:00 AEST / 06:00 AEDT). Until then scheduled jobs are skipped. No personal access tokens are required.
-
-Native Windows installation and upgrade tests and automatic reconciliation are tracked in Issues.
+Pull Packager v0.0.1 retrieves the first package from the public upstream release. Daily at 19:00 UTC (05:00 AEST / 06:00 AEDT), or on manual dispatch, the workflow stages the manifest, tests installation on Windows and publishes only after success. Changed packages create a GitHub Release with notes; unchanged runs create none. The initial pilot only publishes pull-packager.json. Shared Action publishing will replace the temporary workflow step after a tested new Pull Packager release.
