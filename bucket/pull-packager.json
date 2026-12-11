@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "description": "Release and pull package definitions",
+  "homepage": "https://github.com/arran4/pull-packager",
+  "license": "AGPL-3.0-only",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/arran4/pull-packager/releases/download/v0.0.1/pull-packager_0.0.1_windows_amd64.zip",
+      "hash": "4c9617addd6c5ce72afe1379d9a69c3a8dce6a59c5563258d6861553ea856651"
+    },
+    "arm64": {
+      "url": "https://github.com/arran4/pull-packager/releases/download/v0.0.1/pull-packager_0.0.1_windows_arm64.zip",
+      "hash": "7f2438d23ad9c37e8bdfe9b84e836efba1e30bb425fdb9a6c086cd45fc45b92c"
+    }
+  },
+  "bin": "pull-packager.exe"
+}
