@@ -1,5 +1,7 @@
 # Arran's Scoop bucket
 
+[Browse the searchable package catalogue](https://arran4.github.io/scoop-bucket/) once Pages has deployed. The catalogue links to the package definitions and native installation commands.
+
 A Windows package bucket for applications developed by Arran Ubels, available for general use and personal development environments.
 
 ## Add the bucket
@@ -38,3 +40,7 @@ See [package update releases](https://github.com/arran4/scoop-bucket/releases), 
 ## Maintainers
 
 [Pull Packager](https://arran4.github.io/pull-packager/) retrieves package definitions daily or on manual dispatch. Windows installation verification precedes automated publication. Changes to manifests on main or PRs also trigger testing.
+
+### Catalogue maintenance
+
+Enable Settings → Pages → Source: GitHub Actions. The catalogue workflow builds PR previews and deploys only from main, with a daily refresh. It follows the latest verified release of [the site action](https://github.com/arran4/scoop-site-action).
