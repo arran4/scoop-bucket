@@ -1,0 +1,32 @@
+name: Pull Scoop manifests
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 19 * * *' # 05:00 AEST / 06:00 AEDT
+permissions:
+  contents: read
+concurrency:
+  group: scoop-pull
+  cancel-in-progress: false
+jobs:
+  pull:
+    if: ${{ !github.event.repository.private && (github.event_name == 'workflow_dispatch' || vars.PULL_PACKAGER_ENABLED == 'true') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: arran4/pull-packager@v0.0.1
+        with:
+          mode: pull
+          target: scoop
+          version: v0.0.1
+      - name: Validate candidate JSON
+        run: |
+          test -s candidate/bucket/pull-packager.json
+          for file in candidate/bucket/*.json; do jq -e 'has("version") and has("architecture") and has("bin")' "$file" >/dev/null; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scoop-candidates
+          path: candidate/bucket/
+          if-no-files-found: error
