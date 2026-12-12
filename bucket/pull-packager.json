@@ -1,17 +1,17 @@
 {
-  "version": "0.1.6",
+  "version": "0.1.10",
   "description": "Release and pull package definitions",
   "homepage": "https://arran4.github.io/pull-packager/",
   "license": "AGPL-3.0-only",
   "depends": ["gh"],
   "architecture": {
     "64bit": {
-      "url": "https://github.com/arran4/pull-packager/releases/download/v0.1.6/pull-packager_0.1.6_windows_amd64.zip",
-      "hash": "e1cdb68b8f138aa18661e588cc238cd8a3cc3b06eb06090979ddd27ffdb63fdf"
+      "url": "https://github.com/arran4/pull-packager/releases/download/v0.1.10/pull-packager_0.1.10_windows_amd64.zip",
+      "hash": "d1101c52d49a2dab59a719075c9a8a135e562299ceaef91a561e5c4f0f67efce"
     },
     "arm64": {
-      "url": "https://github.com/arran4/pull-packager/releases/download/v0.1.6/pull-packager_0.1.6_windows_arm64.zip",
-      "hash": "62e85216f33200298f2c3d7750e1d352ed40783fe1f535a0fb2d8b42d7e58c70"
+      "url": "https://github.com/arran4/pull-packager/releases/download/v0.1.10/pull-packager_0.1.10_windows_arm64.zip",
+      "hash": "d7e9e6bc3f330fcd87e0756d4d5283f81926f8a12be8839c08447751583640c4"
     }
   },
   "bin": "pull-packager.exe"
