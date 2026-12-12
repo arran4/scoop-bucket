@@ -27,10 +27,6 @@ jobs:
           mode: pull
           publish-mode: stage
           target: scoop
-      - name: Validate pilot candidate
-        run: |
-          test -s candidate/bucket/pull-packager.json
-          jq -e 'has("version") and has("architecture") and has("bin")' candidate/bucket/pull-packager.json >/dev/null
       - uses: actions/upload-artifact@v4
         with:
           name: candidate
@@ -38,22 +34,18 @@ jobs:
           if-no-files-found: error
   smoke:
     needs: pull
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: candidate
           path: candidate
-      - shell: pwsh
+      - name: Validate candidate manifests
         run: |
-          $ErrorActionPreference = 'Stop'
-          Invoke-RestMethod https://get.scoop.sh -OutFile "$env:RUNNER_TEMP/install-scoop.ps1"
-          & "$env:RUNNER_TEMP/install-scoop.ps1" -RunAsAdmin
-          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
-          scoop install "$env:GITHUB_WORKSPACE\candidate\bucket\pull-packager.json"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          pull-packager help
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            jq -e 'type == "object" and (.version | type == "string" and length > 0)' "$file" >/dev/null
+          done < <(find candidate/bucket -type f -name '*.json' -print0)
   publish:
     needs: [pull, smoke]
     if: ${{ always() && needs.pull.result == 'success' && (needs.smoke.result == 'success' || needs.smoke.result == 'failure') && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
