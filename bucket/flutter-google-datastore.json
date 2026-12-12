@@ -1,0 +1,10 @@
+{
+  "version": "0.1.52",
+  "description": "Browse and edit Google Cloud Datastore entities",
+  "homepage": "https://github.com/arran4/flutter_google_datastore",
+  "license": "AGPL-3.0-only",
+  "architecture": {
+    "64bit": {"url": "https://github.com/arran4/flutter_google_datastore/releases/download/v0.1.52/flutter_google_datastore-0.1.52-windows.zip", "hash": "f5608b2ac1637800262767e20b6eb0c7916cf1af2cf35336cd5db27d85d9c439"}
+  },
+  "shortcuts": [["flutter_google_datastore.exe", "Flutter Google Datastore"]]
+}

@@ -1,0 +1,13 @@
+{
+  "version": "1.0.8",
+  "description": "Browse and search mlocate databases",
+  "homepage": "https://arran4.github.io/mlocate_explorer/",
+  "license": "BSD-3-Clause",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/arran4/mlocate_explorer/releases/download/v1.0.8/mlocate_explorer-windows.zip",
+      "hash": "e0b8546c1bc0471ec962f5c8b990e0bfeede8d4936d9331dca05f1139779fd3e"
+    }
+  },
+  "shortcuts": [["mlocate_explorer.exe", "mlocate Explorer"]]
+}
