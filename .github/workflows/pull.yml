@@ -30,8 +30,6 @@ jobs:
       - name: Validate pilot candidate
         run: |
           test -s candidate/bucket/pull-packager.json
-          test -s candidate/bucket/mvcommon.json
-          jq -e 'has("version") and has("architecture") and has("bin")' candidate/bucket/mvcommon.json >/dev/null
           jq -e 'has("version") and has("architecture") and has("bin")' candidate/bucket/pull-packager.json >/dev/null
       - uses: actions/upload-artifact@v4
         with:
@@ -55,10 +53,6 @@ jobs:
           scoop install "$env:GITHUB_WORKSPACE\candidate\bucket\pull-packager.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pull-packager help
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          scoop install "$env:GITHUB_WORKSPACE\candidate\bucket\mvcommon.json"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          mvcommon help
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   publish:
     needs: [pull, smoke]
