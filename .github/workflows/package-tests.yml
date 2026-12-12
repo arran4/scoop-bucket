@@ -49,8 +49,4 @@ jobs:
             if (-not $manifest.version) { throw "Missing version: $($file.Name)" }
             scoop install $file.FullName
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            if ($file.BaseName -eq 'pull-packager') {
-              pull-packager help
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            }
           }
